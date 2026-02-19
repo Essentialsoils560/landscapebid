@@ -2,7 +2,6 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { api } from "@shared/routes";
-import { setupAuth, registerAuthRoutes } from "./replit_integrations/auth";
 import { z } from "zod";
 import { insertBidCategorySchema, insertDefaultSubCategorySchema, insertExpenseLibrarySchema, insertCompanySchema } from "@shared/schema";
 
@@ -10,15 +9,17 @@ export async function registerRoutes(
   httpServer: Server,
   app: Express
 ): Promise<Server> {
-  await setupAuth(app);
-  registerAuthRoutes(app);
+  // await setupAuth(app);
+  // registerAuthRoutes(app);
+
 
   const requireAuth = (req: any, res: any, next: any) => {
-    if (req.isAuthenticated()) {
-      return next();
-    }
-    res.status(401).json({ message: "Unauthorized" });
-  };
+   // DEV BYPASS: disable auth locally (Replit auth removed)
+   // TODO: replace with Supabase JWT auth
+  req.user = { claims: { sub: "dev-user" } };
+  return next();
+};
+
 
   // Jobs Routes
   app.get(api.jobs.list.path, requireAuth, async (req, res) => {

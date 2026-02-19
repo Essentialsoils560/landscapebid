@@ -57,14 +57,13 @@ export default function Login() {
             <Button 
               size="lg" 
               className="w-full h-14 text-lg font-medium shadow-xl shadow-primary/20 hover:scale-[1.02] transition-transform"
-              onClick={() => window.location.href = "/api/login"}
+              onClick={() => window.location.href = "/quotes"}
+
             >
-              Sign In with Replit
+              Continue (Dev Mode)
             </Button>
-            <p className="mt-4 text-xs text-muted-foreground">
-              Secure authentication powered by Replit
-            </p>
-          </div>
+            
+            </div>
         </div>
       </div>
     </div>
